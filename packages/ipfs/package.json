@@ -1,0 +1,14 @@
+{
+  "name": "@repo/ipfs",
+  "version": "1.0.0",
+  "description": "IPFS Storage logic using Pinata",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "lint": "eslint .",
+    "format": "prettier . --write"
+  },
+  "dependencies": {
+    
+  }
+}
