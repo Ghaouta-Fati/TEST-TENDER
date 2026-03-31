@@ -1,13 +1,12 @@
 # Hedera Accelerator Challenge: Tenderledger
 
-Welcome to our team's submission for the **Hedera Accelerator Challenge**. 
+Welcome to our team's submission for the **Hedera Accelerator Challenge**.
 We have built a solution for **[Open Track: Tenderledger]**, leveraging the Hedera Network and IPFS. The project is structured as a highly scalable, domain-driven Monorepo designed for enterprise-grade deployment.
-
-
 
 ## 🏗 Architecture Map
 
 Our application utilizes a modern, type-safe stack:
+
 - **Frontend:** Next.js (App Router), Tailwind CSS, strict TypeScript.
 - **Backend:** NestJS (Domain-driven architecture).
 - **Database:** PostgreSQL managed via Prisma ORM.
@@ -45,6 +44,10 @@ hedera-accelerator/
 
 Create a `.env` file in the root directory:
 
+```bash
+cp .env.example .env
+```
+
 ```env
 # Database configuration
 DATABASE_URL="postgresql://hedera_user:hedera_password@localhost:5432/hedera_db"
@@ -66,11 +69,13 @@ NEXT_PUBLIC_API_URL="http://localhost:3001"
 ### Option 1: Local Development (Without Docker)
 
 1. **Install all workspace dependencies:**
+
    ```bash
    pnpm install
    ```
 
 2. **Database Setup (Requires a local Postgres instance running on 5432):**
+
    ```bash
    pnpm --filter @repo/database db:generate
    pnpm --filter @repo/database db:push
@@ -80,12 +85,14 @@ NEXT_PUBLIC_API_URL="http://localhost:3001"
    ```bash
    pnpm dev
    ```
+
    - **Web App**: `http://localhost:3000`
    - **API**: `http://localhost:3001`
 
 ### Option 2: Running via Docker (Production / Demo Mode)
 
 To spin up the Postgres Database, NestJS Backend, and Next.js Frontend simultaneously without installing local dependencies:
+
 ```bash
 docker-compose up --build
 ```
@@ -100,23 +107,25 @@ We strictly enforce quality control, formatting rules, and TDD across the monore
 - **Security Audit:** `pnpm run security:audit` (Checks for vulnerable dependencies)
 - **Update Dependencies:** `pnpm run security:update`
 
-*Note: All code quality checks are automatically enforced via GitHub Actions on `push` and `pull_request`.*
+_Note: All code quality checks are automatically enforced via GitHub Actions on `push` and `pull_request`._
 
 ## 📂 Architecture Design & Data Flow & Components Diagrams (PlantUML)
 
 To document our technical choices transparently, we maintain short, clear, and concise architecture diagrams in the `docs/puml/` directory. These include:
+
 - **System Architecture Diagram**: Overall component interactions and data flow.
 - **Data Flow Diagram**: Detailed flow of data from frontend to backend, IPFS, and Hedera.
-- **Component Diagram**: Breakdown of NestJS modules, Next.js components, and shared packages.  
+- **Component Diagram**: Breakdown of NestJS modules, Next.js components, and shared packages.
 - **Sequence Diagrams**: For critical user interactions (e.g., submitting a tender, minting an NFT).
 - **Security Architecture Diagram**: Highlighting authentication, authorization, and data protection mechanisms.
 
 ## 🏆 Hedera & IPFS Integration Strategy
 
-Our application combines the **Hedera Network** (for high-throughput, low-fee consensus and tokenization) with **IPFS** (for decentralized, heavy-data storage). 
+Our application combines the **Hedera Network** (for high-throughput, low-fee consensus and tokenization) with **IPFS** (for decentralized, heavy-data storage).
+
 1. The frontend submits user data.
 2. The NestJS backend utilizes `@repo/ipfs` to pin metadata (JSON/Images) to IPFS via Pinata.
-3. The resulting IPFS CID (Content Identifier) is then anchored to the Hedera Testnet using `@hashgraph/sdk` via the Hedera Consensus Service (HCS) or minted as an NFT via the Hedera Token Service (HTS). 
+3. The resulting IPFS CID (Content Identifier) is then anchored to the Hedera Testnet using `@hashgraph/sdk` via the Hedera Consensus Service (HCS) or minted as an NFT via the Hedera Token Service (HTS).
 
 This ensures immutability, transparency, and cost-efficiency.
 
@@ -129,5 +138,5 @@ This ensures immutability, transparency, and cost-efficiency.
 
 ---
 
-*Built with ❤️ for the Hedera Accelerator Challenge - Open Track*
+_Built with ❤️ for the Hedera Accelerator Challenge - Open Track_
 **Team 2**
