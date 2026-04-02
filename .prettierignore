@@ -1,0 +1,20 @@
+# Ignore package manager lock files
+pnpm-lock.yaml
+package-lock.json
+pnpm.lock
+
+# Ignore build outputs
+dist
+build
+.next
+out
+
+# Ignore auto-generated Prisma files
+packages/database/generated
+
+# Ignore dependency folders
+node_modules
+
+# Ignore env files
+.env
+.env.*

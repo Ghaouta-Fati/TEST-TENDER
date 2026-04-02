@@ -82,6 +82,7 @@ NEXT_PUBLIC_API_URL="http://localhost:3001"
    ```
 
 3. **Run the Full Stack (Frontend & Backend in parallel):**
+
    ```bash
    pnpm dev
    ```

@@ -4,9 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1" ,
-      "db:generate": "pnpm prisma generate"
-
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "db:generate": "pnpm prisma generate"
   },
   "keywords": []
 }

@@ -11,24 +11,24 @@ services:
       POSTGRES_PASSWORD: hedera_password
       POSTGRES_DB: hedera_db
     ports:
-      - "5432:5432"
+      - '5432:5432'
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U hedera_user -d hedera_db"]
+      test: ['CMD-SHELL', 'pg_isready -U hedera_user -d hedera_db']
       interval: 5s
       timeout: 5s
       retries: 5
 
   # 2. NestJS Backend API
   api:
-    build: 
+    build:
       context: .
       dockerfile: apps/api/Dockerfile
     container_name: tenderledger-api
     restart: unless-stopped
     ports:
-      - "3001:3001"
+      - '3001:3001'
     environment:
       # Use "postgres" as the host because Docker handles the internal networking
       - DATABASE_URL=postgresql://hedera_user:hedera_password@postgres:5432/hedera_db
@@ -49,7 +49,7 @@ services:
     container_name: tenderledger-web
     restart: unless-stopped
     ports:
-      - "3000:3000"
+      - '3000:3000'
     environment:
       # This tells the browser where to find the API
       - NEXT_PUBLIC_API_URL=http://localhost:3001
