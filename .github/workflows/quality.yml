@@ -14,5 +14,4 @@ jobs:
       - run: pnpm i --frozen-lockfile
       - run: pnpm run format:check
       - run: pnpm run lint
-      - run: pnpm -r test --if-present
-
+      - run: pnpm -r test
