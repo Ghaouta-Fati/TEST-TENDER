@@ -35,14 +35,12 @@ Traditional procurement systems suffer from bid tampering, opaque evaluation, an
 
 ### Key Features
 
-| Feature | Description |
-|---|---|
-| **Commit-Reveal Bidding** | Bids are submitted as cryptographic hashes and only revealed after the deadline, preventing front-running and collusion |
-| **Immutable Audit Trail** | Every action is logged to the Hedera Consensus Service (HCS), providing a public, verifiable event log |
-| **NFT-Based Certification** | Winning vendors receive a soulbound NFT minted via the Hedera Token Service (HTS) as proof of award |
-| **Decentralized Storage** | Tender documents and bid attachments are pinned to IPFS via Pinata, keeping heavy data off-chain |
-
-
+| Feature                     | Description                                                                                                             |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| **Commit-Reveal Bidding**   | Bids are submitted as cryptographic hashes and only revealed after the deadline, preventing front-running and collusion |
+| **Immutable Audit Trail**   | Every action is logged to the Hedera Consensus Service (HCS), providing a public, verifiable event log                  |
+| **NFT-Based Certification** | Winning vendors receive a soulbound NFT minted via the Hedera Token Service (HTS) as proof of award                     |
+| **Decentralized Storage**   | Tender documents and bid attachments are pinned to IPFS via Pinata, keeping heavy data off-chain                        |
 
 ## Architecture
 
@@ -62,14 +60,14 @@ PostgreSQL           IPFS (Pinata)
 
 ### Stack
 
-| Layer | Technology |
-|---|---|
-| Frontend | Next.js 16 (App Router), Tailwind CSS v4, TypeScript |
-| Backend | NestJS 11, domain-driven architecture |
-| Database | PostgreSQL via Prisma ORM (`@repo/database`) |
-| Blockchain | Hedera SDK (`@hashgraph/sdk`), Solidity |
-| Storage | IPFS via Pinata (`@repo/ipfs`) |
-| Package Manager | pnpm workspaces (Node.js 24 LTS) |
+| Layer           | Technology                                           |
+| --------------- | ---------------------------------------------------- |
+| Frontend        | Next.js 16 (App Router), Tailwind CSS v4, TypeScript |
+| Backend         | NestJS 11, domain-driven architecture                |
+| Database        | PostgreSQL via Prisma ORM (`@repo/database`)         |
+| Blockchain      | Hedera SDK (`@hashgraph/sdk`), Solidity              |
+| Storage         | IPFS via Pinata (`@repo/ipfs`)                       |
+| Package Manager | pnpm workspaces (Node.js 24 LTS)                     |
 
 ---
 
@@ -91,15 +89,15 @@ Copy the example file and populate it with your credentials:
 cp .env.example .env
 ```
 
-| Variable | Description | Example |
-|---|---|---|
-| `DATABASE_URL` | PostgreSQL connection string | `postgresql://hedera_user:hedera_password@localhost:5432/hedera_db` |
-| `HEDERA_OPERATOR_ID` | Hedera Testnet account ID | `0.0.xxxxxx` |
-| `HEDERA_OPERATOR_KEY` | Hedera Testnet private key | `302e020100300706052b...` |
-| `PINATA_JWT` | Pinata API JWT token | `eyJhbGciOiJIUzI1NiIs...` |
-| `PINATA_GATEWAY` | Pinata dedicated gateway URL | `your-gateway.mypinata.cloud` |
-| `NEXT_PUBLIC_API_URL` | Public API base URL for the frontend | `http://localhost:3001` |
-| `PORT` | API server port | `3001` |
+| Variable              | Description                          | Example                                                             |
+| --------------------- | ------------------------------------ | ------------------------------------------------------------------- |
+| `DATABASE_URL`        | PostgreSQL connection string         | `postgresql://hedera_user:hedera_password@localhost:5432/hedera_db` |
+| `HEDERA_OPERATOR_ID`  | Hedera Testnet account ID            | `0.0.xxxxxx`                                                        |
+| `HEDERA_OPERATOR_KEY` | Hedera Testnet private key           | `302e020100300706052b...`                                           |
+| `PINATA_JWT`          | Pinata API JWT token                 | `eyJhbGciOiJIUzI1NiIs...`                                           |
+| `PINATA_GATEWAY`      | Pinata dedicated gateway URL         | `your-gateway.mypinata.cloud`                                       |
+| `NEXT_PUBLIC_API_URL` | Public API base URL for the frontend | `http://localhost:3001`                                             |
+| `PORT`                | API server port                      | `3001`                                                              |
 
 ---
 
@@ -119,10 +117,10 @@ pnpm --filter @repo/database db:push
 pnpm dev
 ```
 
-| Service | URL |
-|---|---|
-| Web App | http://localhost:3000 |
-| API | http://localhost:3001 |
+| Service      | URL                            |
+| ------------ | ------------------------------ |
+| Web App      | http://localhost:3000          |
+| API          | http://localhost:3001          |
 | Swagger Docs | http://localhost:3001/api/docs |
 
 ### Option 2 — Docker (Recommended for Demo)
@@ -152,7 +150,6 @@ docker-compose down -v
 ### Testing, Security & Code Quality
 
 We strictly enforce quality control, formatting rules, and TDD across the monorepo to meet the challenge's **Engineering Practices** criteria.
-
 
 Run from the monorepo root:
 
@@ -226,17 +223,17 @@ TenderLedger follows a clear data flow to ensure immutability and cost-efficienc
 
 Detailed PlantUML diagrams are located in `docs/puml/`:
 
-| Diagram | Description |
-|---|---|
-| `architecture.puml` | System context — users, services, and external systems |
-| `CoreEntities.puml` | Full domain model and entity relationships |
-| `createtender.puml` | Tender creation sequence (frontend → API → IPFS → Hedera) |
-| `placebid.puml` | Commit-phase bid submission flow |
-| `closetender.puml` | Tender closing and escrow refund flow |
-| `SequenceDiagramHSCS.puml` | End-to-end Hedera Consensus Service interaction |
-| `SmartContractLayer.puml` | Smart contract component architecture |
-| `securityarchitecture.puml` | Authentication, authorization, and data protection model |
-| `tech.puml` | Technology stack overview |
+| Diagram                     | Description                                               |
+| --------------------------- | --------------------------------------------------------- |
+| `architecture.puml`         | System context — users, services, and external systems    |
+| `CoreEntities.puml`         | Full domain model and entity relationships                |
+| `createtender.puml`         | Tender creation sequence (frontend → API → IPFS → Hedera) |
+| `placebid.puml`             | Commit-phase bid submission flow                          |
+| `closetender.puml`          | Tender closing and escrow refund flow                     |
+| `SequenceDiagramHSCS.puml`  | End-to-end Hedera Consensus Service interaction           |
+| `SmartContractLayer.puml`   | Smart contract component architecture                     |
+| `securityarchitecture.puml` | Authentication, authorization, and data protection model  |
+| `tech.puml`                 | Technology stack overview                                 |
 
 ---
 
@@ -250,4 +247,4 @@ Detailed PlantUML diagrams are located in `docs/puml/`:
 
 ---
 
-*Built for the Hedera Accelerator Challenge — Open Track · Team 2*
+_Built for the Hedera Accelerator Challenge — Open Track · Team 2_
