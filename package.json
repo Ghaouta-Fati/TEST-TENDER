@@ -19,8 +19,11 @@
     "env:example": "cp .env .env.example && sed -i 's/=.*/=/' .env.example"
   },
   "devDependencies": {
+    "@types/jest": "^30.0.0",
     "eslint": "^9.0.0",
+    "jest": "^30.3.0",
     "prettier": "^3.0.0",
+    "ts-jest": "^29.4.6",
     "typescript": "^5.0.0"
   },
   "_comment": "This project requires Node.js v24+ and pnpm v10.13.1"
