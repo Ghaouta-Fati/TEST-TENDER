@@ -1,13 +1,237 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Get a free hosted Postgres database in seconds: `npx create-db`
-
 generator client {
-  provider = "prisma-client"
-  output   = "../generated/prisma"
+  provider = "prisma-client-js"
 }
 
 datasource db {
   provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// --- ENUMS ---
+
+enum UserRole {
+  ADMIN
+  GOVERNMENT
+  BIDDER
+  AUDITOR
+}
+
+enum AccountStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum TenderStatus {
+  DRAFT
+  OPEN
+  CLOSED
+  REVEAL_PHASE
+  EVALUATING
+  AWARDED
+  CANCELLED
+}
+
+enum BidStatus {
+  COMMITTED
+  REVEALED
+  INVALID
+  WITHDRAWN
+}
+
+enum AuditAction {
+  USER_LOGIN
+  USER_REGISTER
+  TENDER_CREATED
+  TENDER_UPDATED
+  TENDER_CLOSED
+  BID_PLACED
+  BID_REFUNDED
+  WINNER_SELECTED
+  DOCUMENT_UPLOADED
+}
+
+enum DepositStatus {
+  LOCKED
+  REFUNDED
+  TRANSFERRED
+  SLASHED
+}
+
+enum PaymentStatus {
+  SCHEDULED
+  PAID
+  CANCELLED
+}
+
+// ─────────────────────────────────────────
+// USER
+// ─────────────────────────────────────────
+
+model User {
+  id              String        @id @default(uuid())
+  walletAddress   String        @unique
+  role            UserRole      @default(BIDDER)
+  displayName     String?
+  email           String?       @unique
+  status          AccountStatus @default(PENDING)
+  nonce           String?
+  
+  htsTokenId      String?
+  hasVerifiedNFT  Boolean       @default(false)
+  nftSerialNumber String?
+  
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  lastLoginAt     DateTime?
+
+  tenders         Tender[]      @relation("TenderOwner")
+  bids            Bid[]
+  auditLogs       AuditLog[]
+
+  @@map("users")
+}
+
+// ─────────────────────────────────────────
+// TENDER
+// ─────────────────────────────────────────
+
+model Tender {
+  id              String           @id @default(uuid())
+  title           String
+  description     String
+  criteria        String?
+  hcsTopicId      String?
+  ipfsCid         String?
+  deadlineBid     DateTime
+  deadlineReveal  DateTime
+  status          TenderStatus     @default(DRAFT)
+  
+  ownerId      String
+  creator         User             @relation("TenderOwner", fields: [ownerId], references: [id])
+
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+
+  bids            Bid[]
+  documents       Document[]
+  auditLogs       AuditLog[]
+  evaluation      EvaluationReport?
+  winnerNft       WinnerNFT?
+  escrowDeposits  EscrowDeposit[]
+  payments        PaymentSchedule[]
+
+  @@index([status])
+  @@index([ownerId])
+  @@index([deadlineBid])
+  @@map("tenders")
+}
+
+// ─────────────────────────────────────────
+// BID
+// ─────────────────────────────────────────
+
+model Bid {
+  id             String         @id @default(uuid())
+  commitHash     String
+  revealedValue  Decimal?
+  nonce          String?
+  status         BidStatus      @default(COMMITTED)
+
+  tenderId       String
+  tender         Tender         @relation(fields: [tenderId], references: [id])
+  bidderId       String
+  bidder         User           @relation(fields: [bidderId], references: [id])
+
+  ranking        Ranking?
+  escrowDeposit  EscrowDeposit[]
+
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  @@index([tenderId])
+  @@index([bidderId])
+  @@index([status])
+  @@map("bids")
+}
+
+// ─────────────────────────────────────────
+// EVALUATION & FINANCE 
+// ─────────────────────────────────────────
+
+model EvaluationReport {
+  id            String    @id @default(uuid())
+  summary       String
+  justification String
+  tenderId      String    @unique
+  tender        Tender    @relation(fields: [tenderId], references: [id])
+  rankings      Ranking[]
+  createdAt     DateTime  @default(now())
+}
+
+model Ranking {
+  id         String           @id @default(uuid())
+  position   Int
+  score      Float
+  bidId      String           @unique
+  bid        Bid              @relation(fields: [bidId], references: [id])
+  reportId   String
+  report     EvaluationReport @relation(fields: [reportId], references: [id])
+}
+
+model WinnerNFT {
+  id            String   @id @default(uuid())
+  tokenId       String
+  serialNumber  Int
+  tenderId      String   @unique
+  tender        Tender   @relation(fields: [tenderId], references: [id])
+  winnerAddress String
+  mintedAt      DateTime @default(now())
+}
+
+model EscrowDeposit {
+  id            String        @id @default(uuid())
+  transactionId String        @unique
+  amount        Decimal
+  status        DepositStatus @default(LOCKED)
+  tenderId      String
+  tender        Tender        @relation(fields: [tenderId], references: [id])
+  bidId         String?
+  bid           Bid?          @relation(fields: [bidId], references: [id])
+  createdAt     DateTime      @default(now())
+}
+
+model PaymentSchedule {
+  id          String        @id @default(uuid())
+  milestone   String
+  amount      Decimal
+  dueDate     DateTime
+  status      PaymentStatus @default(SCHEDULED)
+  tenderId    String
+  tender      Tender        @relation(fields: [tenderId], references: [id])
+}
+
+model Document {
+  id        String   @id @default(uuid())
+  name      String
+  cid       String   @unique
+  tenderId  String
+  tender    Tender   @relation(fields: [tenderId], references: [id])
+  createdAt DateTime @default(now())
+
+  @@map("documents")
+}
+
+model AuditLog {
+  id            String      @id @default(uuid())
+  action        AuditAction
+  metadata      Json?
+  hcsMessageId  String?
+  actorId       String
+  actor         User        @relation(fields: [actorId], references: [id])
+  tenderId      String?
+  tender        Tender?     @relation(fields: [tenderId], references: [id])
+  createdAt     DateTime    @default(now())
+
+  @@map("audit_logs")
 }

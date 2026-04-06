@@ -4,9 +4,6 @@
   "description": "Smart contracts for the TenderLedger project on Hedera Hashgraph",
   "main": "index.js",
   "scripts": {
-<<<<<<< HEAD
-    "test": "jest --passWithNoTests"
-=======
     "compile": "hardhat compile",
     "clean": "hardhat clean",
     "test": "hardhat test",
@@ -30,7 +27,6 @@
     "slither": "slither . --config-file slither.config.json",
     "mythril": "myth analyze contracts/*.sol",
     "docs": "hardhat dodoc"
->>>>>>> 007f418 (feat(contracts): init TenderLedger smart contract system)
   },
   "keywords": [
     "hedera",
@@ -80,29 +76,10 @@
     "slither-analyzer": "^0.10.0"
   },
   "engines": {
-    "node": ">=24.0.0",
-    "npm": ">=10.33.0"
+    "node": ">=24.0.0"
   },
   "repository": {
     "type": "git",
     "url": "https://github.com/hedera-gaming/smart-contracts.git"
-  },
-  "bugs": {
-    "url": "https://github.com/hedera-gaming/smart-contracts/issues"
-  },
-  "homepage": "https://hedera-gaming.com",
-  "directories": {
-    "test": "test"
-  },
-  "config": {
-    "solc": {
-      "version": "0.8.34",
-      "settings": {
-        "optimizer": {
-          "enabled": true,
-          "runs": 200
-        }
-      }
-    }
   }
 }

@@ -1,0 +1,477 @@
+{
+  "_format": "hh-sol-artifact-1",
+  "contractName": "ITenderInstance",
+  "sourceName": "contracts/interfaces/ITenderInstance.sol",
+  "abi": [
+    {
+      "inputs": [],
+      "name": "cancelTender",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "closeTender",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getAllBids",
+      "outputs": [
+        {
+          "internalType": "address[]",
+          "name": "bidders",
+          "type": "address[]"
+        },
+        {
+          "components": [
+            {
+              "internalType": "bytes32",
+              "name": "commitment",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "uint256",
+              "name": "revealedValue",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "nonce",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "enum TenderLib.BidStatus",
+              "name": "status",
+              "type": "uint8"
+            },
+            {
+              "internalType": "uint256",
+              "name": "committedAt",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "revealedAt",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "escrowAmount",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "technicalScore",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "deliveryDays",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "finalScore",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "rank",
+              "type": "uint256"
+            }
+          ],
+          "internalType": "struct TenderLib.Bid[]",
+          "name": "bids",
+          "type": "tuple[]"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getAuditLog",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "string",
+              "name": "eventType",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "details",
+              "type": "string"
+            },
+            {
+              "internalType": "uint256",
+              "name": "timestamp",
+              "type": "uint256"
+            }
+          ],
+          "internalType": "struct TenderLib.AuditEvent[]",
+          "name": "",
+          "type": "tuple[]"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getRanking",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "address",
+              "name": "bidder",
+              "type": "address"
+            },
+            {
+              "internalType": "uint256",
+              "name": "finalScore",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "bidValue",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "rank",
+              "type": "uint256"
+            }
+          ],
+          "internalType": "struct TenderLib.RankingEntry[]",
+          "name": "",
+          "type": "tuple[]"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getTenderDetails",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "string",
+              "name": "title",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "ownerName",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "country",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "city",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "description",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "ipfsCid",
+              "type": "string"
+            },
+            {
+              "internalType": "uint256",
+              "name": "deadlineBid",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "deadlineReveal",
+              "type": "uint256"
+            }
+          ],
+          "internalType": "struct TenderLib.TenderMetadata",
+          "name": "metadata",
+          "type": "tuple"
+        },
+        {
+          "components": [
+            {
+              "internalType": "uint256",
+              "name": "maxBudget",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "minExperienceYears",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "requiredProjects",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "technicalScoreWeight",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "financialScoreWeight",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "deliveryTimeWeight",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "maxDeliveryDays",
+              "type": "uint256"
+            }
+          ],
+          "internalType": "struct TenderLib.TenderCriteria",
+          "name": "criteria",
+          "type": "tuple"
+        },
+        {
+          "internalType": "enum TenderLib.TenderStatus",
+          "name": "status",
+          "type": "uint8"
+        },
+        {
+          "internalType": "address",
+          "name": "owner",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "bidCount",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getWinner",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "winner",
+          "type": "address"
+        },
+        {
+          "components": [
+            {
+              "internalType": "bytes32",
+              "name": "commitment",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "uint256",
+              "name": "revealedValue",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "nonce",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "enum TenderLib.BidStatus",
+              "name": "status",
+              "type": "uint8"
+            },
+            {
+              "internalType": "uint256",
+              "name": "committedAt",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "revealedAt",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "escrowAmount",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "technicalScore",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "deliveryDays",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "finalScore",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "rank",
+              "type": "uint256"
+            }
+          ],
+          "internalType": "struct TenderLib.Bid",
+          "name": "winningBid",
+          "type": "tuple"
+        },
+        {
+          "internalType": "uint256",
+          "name": "winningNFTId",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "openTender",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "components": [
+            {
+              "internalType": "string",
+              "name": "companyName",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "registrationNumber",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "country",
+              "type": "string"
+            },
+            {
+              "internalType": "uint256",
+              "name": "experienceYears",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "completedProjects",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bool",
+              "name": "registered",
+              "type": "bool"
+            }
+          ],
+          "internalType": "struct TenderLib.BidderProfile",
+          "name": "profile",
+          "type": "tuple"
+        }
+      ],
+      "name": "registerBidder",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "value",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "nonce",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "uint256",
+          "name": "technicalScore",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "deliveryDays",
+          "type": "uint256"
+        }
+      ],
+      "name": "revealBid",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "reviewLog",
+      "outputs": [
+        {
+          "internalType": "string",
+          "name": "",
+          "type": "string"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "startEvaluation",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "commitment",
+          "type": "bytes32"
+        }
+      ],
+      "name": "submitCommit",
+      "outputs": [],
+      "stateMutability": "payable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "withdrawBid",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    }
+  ],
+  "bytecode": "0x",
+  "deployedBytecode": "0x",
+  "linkReferences": {},
+  "deployedLinkReferences": {}
+}
