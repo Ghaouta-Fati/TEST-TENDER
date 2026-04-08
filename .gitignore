@@ -9,7 +9,7 @@ build/
 .next/
 out/
 .turbo/
-
+contractsIntegration/
 # Environment variables
 .env
 .env.local
